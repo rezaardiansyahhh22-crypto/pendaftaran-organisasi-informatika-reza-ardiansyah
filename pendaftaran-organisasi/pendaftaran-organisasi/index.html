@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran Anggota HIMA Informatika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo">HIMA Informatika</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+      <nav id="navMenu">
+        <a href="#beranda">Beranda</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#tujuan">Tujuan</a>
+        <a href="#daftar">Pendaftaran</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="container">
+        <h1>Tumbuh bersama, berkarya untuk kampus.</h1>
+        <p>HIMA Informatika adalah wadah mahasiswa Teknik Informatika untuk belajar, berorganisasi, dan membangun
+          jejaring sejak 2024.</p>
+        <a href="#daftar" class="btn btn-accent" id="btnHero">Daftar Sekarang</a>
+      </div>
+    </section>
+
+    <section id="kegiatan" class="container section">
+      <h2>Kegiatan rutin</h2>
+      <div class="grid">
+        <article class="item">
+          <h3>Kelas Ngoding Mingguan</h3>
+          <p>Belajar web, mobile, dan data setiap Sabtu bersama mentor senior.</p>
+        </article>
+        <article class="item">
+          <h3>Seminar Teknologi</h3>
+          <p>Dua kali per semester dengan pembicara dari industri.</p>
+        </article>
+        <article class="item">
+          <h3>Bakti Sosial Digital</h3>
+          <p>Membuatkan website gratis untuk UMKM dan sekolah di sekitar kampus.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tujuan" class="container section">
+      <h2>Tujuan organisasi</h2>
+      <ol class="goals">
+        <li>Meningkatkan kompetensi akademik dan teknis anggota.</li>
+        <li>Melatih kepemimpinan dan kerja sama tim.</li>
+        <li>Menjadi penghubung mahasiswa dengan program studi dan industri.</li>
+      </ol>
+    </section>
+
+    <section id="daftar" class="container section">
+      <h2>Formulir pendaftaran</h2>
+      <p class="muted">Kolom bertanda * wajib diisi.</p>
+      <form id="formDaftar" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+            <small class="error"></small>
+          </div>
+          <div class="form-group">
+            <label for="nim">NIM *</label>
+            <input type="text" id="nim" inputmode="numeric" placeholder="Contoh: 2301010123">
+            <small class="error"></small>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="nama@mail.com">
+            <small class="error"></small>
+          </div>
+          <div class="form-group">
+            <label for="prodi">Program Studi *</label>
+            <select id="prodi">
+              <option value="">-- Pilih Program Studi --</option>
+              <option>Teknik Informatika</option>
+              <option>Sistem Informasi</option>
+              <option>Teknologi Informasi</option>
+            </select>
+            <small class="error"></small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="alasan">Alasan Bergabung *</label>
+          <textarea id="alasan" rows="4"
+            placeholder="Tuliskan alasan Anda ingin bergabung (min. 20 karakter)"></textarea>
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn" id="btnDaftar">Daftar</button>
+      </form>
+    </section>
+
+    <section class="container section">
+      <h2>Data pendaftar (<span id="jumlah">0</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NIM</th>
+              <th>Email</th>
+              <th>Program Studi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelPendaftar">
+            <tr>
+              <td colspan="5" class="muted">Belum ada pendaftar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer class="footer">
+    <div class="container">© 2026 HIMA Informatika · Kontak: hima@kampus.ac.id</div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
